@@ -48,25 +48,36 @@ The first term maximises the score for the true context. Each term in the sum pe
 
 ### 3. Gradient Derivations
 
-Let $s^{+} = \mathbf{u}_{w}^{\top} \mathbf{v}_{c^{+}}$ and $s^{-}_{k} = \mathbf{u}_{w}^{\top} \mathbf{v}_{c^{-}_{k}}$.
+Let $s^+$ and $s^-_k$ denote the positive and negative dot products:
+
+$$
+s^{+} = \mathbf{u}_{w}^{\top} \mathbf{v}_{c^{+}}, \qquad s^{-}_{k} = \mathbf{u}_{w}^{\top} \mathbf{v}_{c^{-}_{k}}
+$$
 
 **Positive context vector** $\mathbf{v}_{c^+}$:
 
-$$\frac{\partial \mathcal{L}}{\partial \mathbf{v}_{c^{+}}} = (\sigma(s^{+}) - 1) \cdot \mathbf{u}_{w}$$
+$$
+\frac{\partial \mathcal{L}}{\partial \mathbf{v}_{c^{+}}} = (\sigma(s^{+}) - 1) \cdot \mathbf{u}_{w}
+$$
 
 The factor $(\sigma(s^{+}) - 1) \in [-1, 0)$ — when the model is wrong ($\sigma \approx 0$) the gradient is large; when confident and correct ($\sigma \approx 1$) the gradient vanishes.
 
 **Negative context vectors** $\mathbf{v}_{c^-_k}$:
 
-$$\frac{\partial \mathcal{L}}{\partial \mathbf{v}_{c^{-}_{k}}} = \sigma(s^{-}_{k}) \cdot \mathbf{u}_{w}$$
+$$
+\frac{\partial \mathcal{L}}{\partial \mathbf{v}_{c^{-}_{k}}} = \sigma(s^{-}_{k}) \cdot \mathbf{u}_{w}
+$$
 
-The factor $\sigma(s^{-}_{k}) \in (0, 1]$ — if the model wrongly scores a noise word highly, the gradient is large and pushes $\mathbf{v}_{c^{-}_{k}}$ away from $\mathbf{u}_{w}$.
+This factor lies in $(0, 1]$ — if the model wrongly scores a noise word highly, the gradient is large and pushes the negative context vector away from $\mathbf{u}_{w}$.
 
 **Center word vector** $\mathbf{u}_w$:
 
-$$\frac{\partial \mathcal{L}}{\partial \mathbf{u}_{w}} = (\sigma(s^{+}) - 1) \cdot \mathbf{v}_{c^{+}} + \sum_{k=1}^{K} \sigma(s^{-}_{k}) \cdot \mathbf{v}_{c^{-}_{k}}$$
+$$
+\frac{\partial \mathcal{L}}{\partial \mathbf{u}_{w}} = (\sigma(s^{+}) - 1) \cdot \mathbf{v}_{c^{+}} + \sum_{k=1}^{K} \sigma(s^{-}_{k}) \cdot \mathbf{v}_{c^{-}_{k}}
+$$
 
-The first term pulls $\mathbf{u}_{w}$ toward its true context; the sum pushes it away from all $K$ noise contexts.
+The first term pulls $\mathbf{u}_w$ toward its true context; the sum pushes it away from all $K$ noise contexts.
+
 
 ### 4. Parameter Updates (SGD)
 
