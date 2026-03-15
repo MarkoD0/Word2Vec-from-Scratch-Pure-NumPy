@@ -209,6 +209,10 @@ The classic **king − man + woman = queen** analogy demonstrates that the model
 
 ## 🏃 How to Run
 
+> `text.txt` is not included in this repository due to file size.
+> Download the **Text8** corpus from http://mattmahoney.net/dc/text8.zip,
+> extract it, and rename the file to `text.txt` in the project root.
+
 **Train:**
 
 ```bash
